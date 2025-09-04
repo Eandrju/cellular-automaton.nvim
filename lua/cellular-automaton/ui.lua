@@ -21,12 +21,13 @@ M.open_window = function(host_window)
     vim.api.nvim_create_buf(false, true),
   }
   local buffnr = get_buffer()
+  local row_offset = vim.wo[host_window].winbar ~= "" and 1 or 0
   window_id = vim.api.nvim_open_win(buffnr, true, {
     relative = "editor",
     width = vim.api.nvim_win_get_width(host_window),
-    height = vim.api.nvim_win_get_height(host_window),
+    height = vim.api.nvim_win_get_height(host_window) - row_offset,
     border = "none",
-    row = vim.api.nvim_win_get_position(host_window)[1],
+    row = vim.api.nvim_win_get_position(host_window)[1] + row_offset,
     col = vim.api.nvim_win_get_position(host_window)[2],
   })
   vim.api.nvim_win_set_option(window_id, "winhl", "Normal:CellularAutomatonNormal")
