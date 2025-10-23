@@ -81,11 +81,13 @@ M.load_base_grid = function(window, buffer)
 
   -- update with buffer data
   for i, line in ipairs(data) do
-    for j = 1, window_width do
-      local idx = horizontal_range.start + j
-      if idx <= string.len(line) then
-        grid[i][j].char = string.sub(line, idx, idx)
-        grid[i][j].hl_group = get_dominant_hl_group(buffer, vertical_range.start + i, idx)
+    if grid[i] then
+      for j = 1, window_width do
+        local idx = horizontal_range.start + j
+        if idx <= string.len(line) then
+          grid[i][j].char = string.sub(line, idx, idx)
+          grid[i][j].hl_group = get_dominant_hl_group(buffer, vertical_range.start + i, idx)
+        end
       end
     end
   end
